@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>SlashSnip Commands</title>
+<link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>SlashSnip</h1>
+    <p class="subtitle">Type <code>\command</code> anywhere to expand it.</p>
+  </header>
+
+  <section class="form-card">
+    <h2 id="form-title">New command</h2>
+    <input type="hidden" id="edit-id" />
+
+    <label for="trigger">Trigger (no backslash needed)</label>
+    <input id="trigger" type="text" placeholder="e.g. followup" />
+
+    <label for="category">Category</label>
+    <input id="category" list="category-list" type="text" placeholder="e.g. Work, Dev, General" />
+    <datalist id="category-list"></datalist>
+
+    <label for="expansion">Expansion text</label>
+    <textarea id="expansion" rows="5" placeholder="Full text to insert. Use {cursor} to mark where the caret should land."></textarea>
+
+    <div class="form-actions">
+      <button id="save-btn" class="btn primary">Save command</button>
+      <button id="cancel-edit-btn" class="btn ghost" hidden>Cancel edit</button>
+    </div>
+    <p id="form-error" class="error" hidden></p>
+  </section>
+
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="Search commands or categories\u2026" />
+    <div class="io-buttons">
+      <button id="export-btn" class="btn small">Export JSON</button>
+      <button class="btn small file-label">
+        Import JSON
+        <input id="import-input" type="file" accept="application/json" hidden />
+      </button>
+    </div>  
+  </section>
+
+  <section id="list-container" class="list-container">
+    <!-- command groups injected here -->
+  </section>
+
+  <p id="empty-state" class="empty-state" hidden>No commands yet. Add one above to get started.</p>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

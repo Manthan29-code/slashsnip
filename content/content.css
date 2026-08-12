@@ -1,0 +1,98 @@
+/* Underline for a matched command, drawn via the CSS Custom Highlight API.
+   This does NOT touch the page's DOM — it's a pure paint-layer effect,
+   which is exactly why it's safe to use inside ProseMirror/React editors
+   that would otherwise strip out an injected <span>. */
+::highlight(snipcmd-match) {
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: #22a55e;
+  text-decoration-thickness: 2px;
+}
+
+.snipcmd-dropdown,
+.snipcmd-popup {
+  position: absolute;
+  z-index: 2147483647;
+  background: #1f1f1f;
+  color: #f2f2f2;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.snipcmd-dropdown {
+  min-width: 240px;
+  max-width: 360px;
+  padding: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.snipcmd-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.snipcmd-item.active,
+.snipcmd-item:hover {
+  background: #e85d36;
+}
+
+.snipcmd-item-trigger {
+  font-weight: 600;
+  color: #ffd8ca;
+}
+.snipcmd-item.active .snipcmd-item-trigger,
+.snipcmd-item:hover .snipcmd-item-trigger {
+  color: #fff;
+}
+
+.snipcmd-item-preview {
+  color: #b9b9b9;
+  font-size: 12px;
+}
+.snipcmd-item.active .snipcmd-item-preview,
+.snipcmd-item:hover .snipcmd-item-preview {
+  color: #fde8e0;
+}
+
+.snipcmd-popup {
+  width: 260px;
+  padding: 10px 12px;
+  display: none;
+}
+
+.snipcmd-popup-trigger {
+  font-weight: 700;
+  color: #22a55e;
+  margin-bottom: 4px;
+}
+
+.snipcmd-popup-preview {
+  color: #d5d5d5;
+  white-space: pre-wrap;
+  margin-bottom: 8px;
+  max-height: 120px;
+  overflow-y: auto;
+}
+
+.snipcmd-popup-accept {
+  background: #22a55e;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.snipcmd-popup-accept:hover {
+  background: #1c8a4e;
+}
