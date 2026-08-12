@@ -242,6 +242,26 @@
         e.preventDefault(); // don't steal focus from the editor
         acceptDropdownItem(Number(node.dataset.index));
       });
+      node.addEventListener('mouseenter', () => {
+        dropdownActiveIndex = Number(node.dataset.index);
+        updateActiveDropdownItem(false);
+      });
+    });
+    updateActiveDropdownItem(true);
+  }
+
+  function updateActiveDropdownItem(shouldScroll = true) {
+    if (!dropdownEl) return;
+    const items = dropdownEl.querySelectorAll('.snipcmd-item');
+    items.forEach((node, i) => {
+      if (i === dropdownActiveIndex) {
+        node.classList.add('active');
+        if (shouldScroll) {
+          node.scrollIntoView({ block: 'nearest' });
+        }
+      } else {
+        node.classList.remove('active');
+      }
     });
   }
 
@@ -250,14 +270,47 @@
     let rect;
     if (ctx.mode === 'field') {
       rect = ctx.el.getBoundingClientRect();
-      dropdownEl.style.left = rect.left + window.scrollX + 'px';
-      dropdownEl.style.top = rect.bottom + window.scrollY + 4 + 'px';
     } else {
       const r = rangeFromOffsets(ctx.nodes, bsIndex, ctx.caret);
-      rect = r ? r.getBoundingClientRect() : ctx.el.getBoundingClientRect();
-      dropdownEl.style.left = rect.left + window.scrollX + 'px';
-      dropdownEl.style.top = rect.bottom + window.scrollY + 6 + 'px';
+      rect = (r && r.getBoundingClientRect().height > 0)
+        ? r.getBoundingClientRect()
+        : ctx.el.getBoundingClientRect();
     }
+
+    const dropdownHeight = dropdownEl.offsetHeight;
+    const dropdownWidth = dropdownEl.offsetWidth;
+    const viewportWidth = window.innerWidth || document.documentElement.clientWidth;
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+
+    const marginY = 6;
+    const viewportMargin = 8;
+
+    const spaceBelow = viewportHeight - rect.bottom;
+    const spaceAbove = rect.top;
+
+    let top;
+    if (spaceBelow < dropdownHeight + marginY && spaceAbove > spaceBelow) {
+      top = rect.top + window.scrollY - dropdownHeight - marginY;
+      if (top < window.scrollY + viewportMargin) {
+        top = window.scrollY + viewportMargin;
+      }
+    } else {
+      top = rect.bottom + window.scrollY + marginY;
+      if (top + dropdownHeight > window.scrollY + viewportHeight - viewportMargin) {
+        top = window.scrollY + viewportHeight - dropdownHeight - viewportMargin;
+      }
+    }
+
+    let left = rect.left + window.scrollX;
+    if (left + dropdownWidth > window.scrollX + viewportWidth - viewportMargin) {
+      left = window.scrollX + viewportWidth - dropdownWidth - viewportMargin;
+    }
+    if (left < window.scrollX + viewportMargin) {
+      left = window.scrollX + viewportMargin;
+    }
+
+    dropdownEl.style.left = left + 'px';
+    dropdownEl.style.top = top + 'px';
   }
 
   function closeDropdown() {
@@ -362,20 +415,24 @@
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
       dropdownActiveIndex = (dropdownActiveIndex + 1) % dropdownItems.length;
-      renderDropdown();
+      updateActiveDropdownItem(true);
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
       dropdownActiveIndex = (dropdownActiveIndex - 1 + dropdownItems.length) % dropdownItems.length;
-      renderDropdown();
+      updateActiveDropdownItem(true);
     } else if (e.key === 'Tab' || e.key === 'Enter') {
       e.preventDefault();
       e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
       acceptDropdownItem(dropdownActiveIndex);
     } else if (e.key === 'Escape') {
       e.preventDefault();
       e.stopPropagation();
+      if (e.stopImmediatePropagation) e.stopImmediatePropagation();
       closeDropdown();
     }
   }
@@ -384,7 +441,10 @@
     if (dropdownEl && !dropdownEl.contains(e.target)) closeDropdown();
   }
 
-  function onScrollOrResize() {
+  function onScrollOrResize(e) {
+    if (e && e.target && dropdownEl && (e.target === dropdownEl || dropdownEl.contains(e.target))) {
+      return;
+    }
     closeDropdown();
     hidePopup();
   }

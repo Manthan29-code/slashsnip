@@ -29,6 +29,24 @@
   padding: 4px;
   max-height: 220px;
   overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.snipcmd-dropdown::-webkit-scrollbar {
+  width: 6px;
+}
+
+.snipcmd-dropdown::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.snipcmd-dropdown::-webkit-scrollbar-thumb {
+  background: #4a4a4a;
+  border-radius: 3px;
+}
+
+.snipcmd-dropdown::-webkit-scrollbar-thumb:hover {
+  background: #6e6e6e;
 }
 
 .snipcmd-item {
